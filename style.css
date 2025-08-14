@@ -1,0 +1,416 @@
+:root {
+    --bg: #0b0f19;
+    /* base background */
+    --panel: #111827;
+    /* cards/nav */
+    --elev: #0f172a;
+    /* subtle elevation */
+    --text: #e5e7eb;
+    /* primary text */
+    --muted: #94a3b8;
+    /* secondary text */
+    --brand: #22d3ee;
+    /* accent */
+    --brand-2: #a78bfa;
+    /* secondary accent */
+    --ring: rgba(34, 211, 238, .5);
+    --link: #7dd3fc;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --error: #f87171;
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+[data-theme="light"] {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --elev: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --brand: #0ea5e9;
+    --brand-2: #7c3aed;
+    --link: #0369a1;
+    --ring: rgba(14, 165, 233, .35);
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+    scroll-behavior: smooth
+}
+
+a {
+    color: var(--link);
+    text-decoration: none
+}
+
+a:hover {
+    text-decoration: underline
+}
+
+.container {
+    max-width: 1100px;
+    margin-inline: auto;
+    padding: 0 20px
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden
+}
+
+.skip-link:focus {
+    left: 16px;
+    top: 16px;
+    width: auto;
+    height: auto;
+    padding: 10px 14px;
+    background: var(--panel);
+    border-radius: 10px;
+    outline: 2px solid var(--brand)
+}
+
+/* NAV */
+
+.brand img {
+    width: 120px;
+    height: auto;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: saturate(140%) blur(8px);
+    background: color-mix(in oklab, var(--panel) 80%, transparent);
+    border-bottom: 1px solid color-mix(in oklab, var(--panel) 70%, transparent)
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700
+}
+
+.logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    display: grid;
+    place-items: center;
+    color: #0b0f19;
+    font-weight: 800;
+    box-shadow: var(--shadow)
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap
+}
+
+nav a {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 10px
+}
+
+nav a:hover {
+    background: color-mix(in oklab, var(--panel) 70%, transparent)
+}
+
+.cta-row {
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in oklab, var(--panel) 60%, transparent);
+    background: linear-gradient(to bottom right, color-mix(in oklab, var(--panel) 80%, transparent), color-mix(in oklab, var(--elev) 70%, transparent));
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 10px 20px rgba(0, 0, 0, .2)
+}
+
+.btn:hover {
+    filter: brightness(1.05)
+}
+
+.btn.primary {
+    border-color: color-mix(in oklab, var(--brand) 30%, transparent);
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0), 0 10px 25px color-mix(in oklab, var(--brand) 20%, transparent)
+}
+
+.theme-toggle {
+    border: none;
+    cursor: pointer
+}
+
+/* HERO */
+.hero {
+    padding: 64px 0 40px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: center
+}
+
+.hero h1 {
+    font-size: clamp(28px, 6vw, 52px);
+    line-height: 1.1;
+    margin: 0 0 10px
+}
+
+.hero p.lead {
+    font-size: clamp(16px, 2.2vw, 20px);
+    color: var(--muted);
+    margin: 0 0 20px
+}
+
+.hero .badge {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 30%, transparent), color-mix(in oklab, var(--brand-2) 30%, transparent));
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: #0b0f19;
+    font-weight: 700
+}
+
+.hero-card {
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: grid;
+    gap: 12px;
+    border: 1px solid color-mix(in oklab, var(--panel) 60%, transparent);
+    box-shadow: var(--shadow)
+}
+
+.hero figure {
+    margin: 0;
+    aspect-ratio: 4/3;
+    border-radius: 14px;
+    background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 15%, var(--elev)), color-mix(in oklab, var(--brand-2) 12%, var(--panel)));
+    display: grid;
+    place-items: center;
+    color: #0b0f19;
+    font-weight: 800
+}
+
+.hero figure img {
+    width: 300px;
+    height: aut0;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* SECTIONS */
+section {
+    padding: 56px 0
+}
+
+.section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px
+}
+
+.section-head h2 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 28px)
+}
+
+.muted {
+    color: var(--muted)
+}
+
+.card {
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 18px;
+    border: 1px solid color-mix(in oklab, var(--panel) 60%, transparent)
+}
+
+/* ABOUT */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 22px;
+    align-items: start
+}
+
+.about .avatar {
+    aspect-ratio: 1/1;
+    border-radius: 14px;
+    background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 20%, var(--elev)), color-mix(in oklab, var(--brand-2) 18%, var(--panel)));
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+    font-weight: 800;
+    box-shadow: var(--shadow);
+    width: 350px;
+    height: auto;
+}
+
+.about .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* SKILLS */
+.grid {
+    display: grid;
+    gap: 18px
+}
+
+.grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr)
+}
+
+.grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr)
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.tag {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--panel) 70%, transparent);
+    border: 1px solid color-mix(in oklab, var(--panel) 50%, transparent);
+    font-size: 13px
+}
+
+/* PROJECTS */
+.project {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+.project .thumb {
+    aspect-ratio: 16/9;
+    border-radius: 12px;
+    background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 15%, var(--elev)), color-mix(in oklab, var(--brand-2) 12%, var(--panel)));
+}
+
+.project h3 {
+    margin: 0
+}
+
+.project .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+/* CONTACT */
+form {
+    display: grid;
+    gap: 12px
+}
+
+.field {
+    display: grid;
+    gap: 6px
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in oklab, var(--panel) 60%, transparent);
+    background: var(--elev);
+    color: var(--text)
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--ring);
+    border-color: transparent
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical
+}
+
+.note {
+    font-size: 13px
+}
+
+/* FOOTER */
+footer {
+    border-top: 1px solid color-mix(in oklab, var(--panel) 60%, transparent);
+    padding: 24px 0;
+    color: var(--muted)
+}
+
+/* RESPONSIVE */
+@media (max-width: 920px) {
+    .hero {
+        grid-template-columns: 1fr
+    }
+
+    .about {
+        grid-template-columns: 1fr
+    }
+
+    .grid.cols-3 {
+        grid-template-columns: 1fr 1fr
+    }
+}
+
+@media (max-width: 640px) {
+    nav ul {
+        display: none
+    }
+
+    .grid.cols-3,
+    .grid.cols-2 {
+        grid-template-columns: 1fr
+    }
+}
